@@ -25,3 +25,11 @@ vim.opt.clipboard = "unnamedplus"
 -- Persistent Undo: Giữ lịch sử undo sau khi save hoặc tắt máy
 vim.opt.undofile = true
 vim.opt.undodir = vim.fn.stdpath("state") .. "/undo"
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "markdown", "ipynb" },
+	callback = function()
+		vim.wo.wrap = true
+		vim.wo.linebreak = true
+	end,
+})

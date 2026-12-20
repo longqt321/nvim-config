@@ -45,6 +45,39 @@ map("n", "<leader>fc", ":Telescope current_buffer_tags<CR>", { desc = "Tags in c
 map("n", "<leader>fs", function()
 	require("config.scripts").picker()
 end, { desc = "Scripts and tasks" })
+map("n", "<leader>fo", ":Telescope oldfiles<CR>", { desc = "Telescope recent files" })
+map("n", "<leader>fF", function()
+	require("telescope.builtin").find_files({
+		cwd = vim.fn.expand("~"),
+		hidden = true,
+		file_ignore_patterns = { "^%.git/", "node_modules", "__pycache__", "^%.cache/", "^%.local/", "^%.cargo/" },
+	})
+end, { desc = "Find files in home" })
+map("n", "<leader>fm", function()
+	require("telescope.builtin").find_files({
+		search_dirs = { "~/Documents", "~/Downloads", "~/Projects" },
+		hidden = true,
+		find_command = {
+			"fd",
+			"--type",
+			"f",
+			"--hidden",
+			"--follow",
+			"--color=never",
+			"--exclude",
+			".git",
+			"--exclude",
+			"node_modules",
+			"--exclude",
+			"__pycache__",
+			"-e",
+			"md",
+			"-e",
+			"ipynb",
+		},
+	})
+end, { desc = "Find markdown and notebooks" })
+map("n", "<leader>mr", ":RenderMarkdown toggle<CR>", { desc = "Toggle markdown render" })
 
 -- Diagnostics
 map("n", "[d", vim.diagnostic.goto_prev, { desc = "Prev diagnostic" })
