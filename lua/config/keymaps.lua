@@ -58,29 +58,20 @@ map("n", "<leader>fF", function()
 	})
 end, { desc = "Find files in home" })
 map("n", "<leader>fm", function()
-	require("telescope.builtin").find_files({
-		search_dirs = { "~/Documents", "~/Downloads", "~/Projects" },
-		hidden = true,
-		find_command = {
-			"fd",
-			"--type",
-			"f",
-			"--hidden",
-			"--follow",
-			"--color=never",
-			"--exclude",
-			".git",
-			"--exclude",
-			"node_modules",
-			"--exclude",
-			"__pycache__",
-			"-e",
-			"md",
-			"-e",
-			"ipynb",
-		},
-	})
+	require("config.docs").find_docs()
 end, { desc = "Find markdown and notebooks" })
+map("n", "<leader>fG", function()
+	require("config.docs").grep_docs()
+end, { desc = "Search text in documents" })
+map("n", "<leader>mi", function()
+	require("config.docs").find_images()
+end, { desc = "Find and view image" })
+map("n", "<leader>oh", function()
+	require("config.docs").outline()
+end, { desc = "Document outline" })
+map("n", "<leader>ml", function()
+	require("config.docs").open_link()
+end, { desc = "Open link under cursor" })
 map("n", "<leader>mr", ":RenderMarkdown toggle<CR>", { desc = "Toggle markdown render" })
 
 -- Diagnostics

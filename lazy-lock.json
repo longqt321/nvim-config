@@ -3,10 +3,6 @@
     "branch": "master",
     "commit": "8f449f085441b134cc7c14f7b4cb55b881f6871a"
   },
-  "auto-save.nvim": {
-    "branch": "main",
-    "commit": "979b6c82f60cfa80f4cf437d77446d0ded0addf0"
-  },
   "blink.cmp": {
     "branch": "main",
     "commit": "78336bc89ee5365633bcf754d93df01678b5c08f"

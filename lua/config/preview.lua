@@ -1,6 +1,6 @@
 local M = {}
 
-local out_dir = vim.fs.joinpath(vim.fn.stdpath("cache"), "nvim-preview")
+local servers = {}
 
 local function source_path()
 	local path = vim.api.nvim_buf_get_name(0)
@@ -11,59 +11,58 @@ local function source_path()
 	return vim.fn.fnamemodify(path, ":p")
 end
 
-local function run(cmd)
-	local res = vim.system(cmd, { text = true }):wait()
-	if res.code ~= 0 then
-		local msg = res.stderr ~= "" and res.stderr or res.stdout
-		vim.notify(vim.trim(msg or "Conversion failed"), vim.log.levels.ERROR)
-		return false
-	end
-	return true
+local function free_port()
+	local tcp = vim.uv.new_tcp()
+	tcp:bind("127.0.0.1", 0)
+	local port = tcp:getsockname().port
+	tcp:close()
+	return port
 end
 
-function M.convert()
-	local src = source_path()
-	if not src then
-		return nil
-	end
-	vim.fn.mkdir(out_dir, "p")
-	local base = vim.fn.fnamemodify(src, ":t:r")
-	local out = vim.fs.joinpath(out_dir, base .. ".html")
-	local ok
-	if vim.bo.filetype == "ipynb" or src:match("%.ipynb$") then
-		ok = run({
-			"jupyter",
-			"nbconvert",
-			"--to",
-			"html",
-			"--output-dir",
-			out_dir,
-			"--output",
-			base .. ".html",
-			src,
-		})
-	else
-		local css = vim.fs.joinpath(vim.fn.stdpath("config"), "scripts", "preview.css")
-		ok = run({
-			"pandoc",
-			src,
-			"--standalone",
-			"--math-method=mathjax",
-			"--css",
-			css,
-			"--embed-resources",
-			"-o",
-			out,
-		})
-	end
-	return ok and out or nil
+local function wait_ready(port)
+	return vim.wait(5000, function()
+		local res = vim.system({ "curl", "-sf", "-o", "/dev/null", ("http://127.0.0.1:%d/mtime"):format(port) }):wait()
+		return res.code == 0
+	end, 100)
 end
 
 function M.open()
-	local out = M.convert()
-	if out then
-		vim.ui.open(out)
+	local src = source_path()
+	if not src then
+		return
 	end
+	local existing = servers[src]
+	if existing then
+		vim.ui.open(("http://127.0.0.1:%d/"):format(existing.port))
+		return
+	end
+	local port = free_port()
+	local script = vim.fs.joinpath(vim.fn.stdpath("config"), "scripts", "preview_server.py")
+	local css = vim.fs.joinpath(vim.fn.stdpath("config"), "scripts", "preview.css")
+	local job = vim.fn.jobstart({ "python3", script, src, tostring(port), css }, {
+		on_exit = function()
+			servers[src] = nil
+		end,
+	})
+	if job <= 0 then
+		vim.notify("Failed to start preview server", vim.log.levels.ERROR)
+		return
+	end
+	servers[src] = { job = job, port = port }
+	if not wait_ready(port) then
+		vim.fn.jobstop(job)
+		vim.notify("Preview server did not start", vim.log.levels.ERROR)
+		return
+	end
+	vim.ui.open(("http://127.0.0.1:%d/"):format(port))
 end
+
+vim.api.nvim_create_autocmd("VimLeavePre", {
+	callback = function()
+		for _, server in pairs(servers) do
+			vim.fn.jobstop(server.job)
+		end
+	end,
+})
 
 return M

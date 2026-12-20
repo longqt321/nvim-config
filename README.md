@@ -11,10 +11,14 @@ Then open `nvim` and run:
 Reading files:
 - `<C-b>`: toggle file tree, `<C-p>`: quick open file, `<C-f>`: search in current file
 - `<leader>ff`: find files, `<leader>fF`: find files in home, `<leader>fm`: find markdown & notebooks (Documents, Downloads, Projects)
-- `<leader>fg`: live grep, `<leader>fb`: buffers, `<leader>fo`: recent files
+- `<leader>fG`: search text in documents (Documents, Downloads, Projects)
+- `<leader>fg`: live grep in cwd, `<leader>fb`: buffers, `<leader>fo`: recent files
 - `<leader>fs`: scripts & tasks (Enter opens, Ctrl-e runs in floating terminal)
+- `<leader>oh`: document outline (headings for Markdown, cell picker for ipynb)
+- `<leader>ml`: open link under cursor (Markdown links, wikilinks, bare URLs)
+- `<leader>mi`: find and view image (Kitty graphics via snacks.nvim)
 - `<leader>mr`: toggle markdown render (Markdown and ipynb cells render inline, wrap enabled; math via latex2text)
-- `<leader>mv`: preview current Markdown (pandoc + MathJax) or Jupyter Notebook (nbconvert HTML) in browser
+- `<leader>mv`: live browser preview for Markdown (pandoc + MathJax) and ipynb (nbconvert HTML); auto-reloads on save
 - `<leader>uw`: toggle wrap, `<leader>rr`: reload file from disk
 
 Quick actions:
