@@ -42,6 +42,9 @@ map("n", "<leader>fg", ":Telescope live_grep<CR>", { desc = "Telescope live grep
 map("n", "<leader>fb", ":Telescope buffers<CR>", { desc = "Telescope buffers" })
 map("n", "<leader>fh", ":Telescope help_tags<CR>", { desc = "Telescope help tags" })
 map("n", "<leader>fc", ":Telescope current_buffer_tags<CR>", { desc = "Tags in current buffer" })
+map("n", "<leader>fs", function()
+	require("config.scripts").picker()
+end, { desc = "Scripts and tasks" })
 
 -- Diagnostics
 map("n", "[d", vim.diagnostic.goto_prev, { desc = "Prev diagnostic" })

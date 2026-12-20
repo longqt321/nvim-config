@@ -1,34 +1,25 @@
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
+		branch = "main",
+		lazy = false,
 		build = ":TSUpdate",
 		config = function()
-			require("nvim-treesitter.configs").setup({
-				ensure_installed = {
-					"go",
-					"lua",
-					"cpp",
-					"python",
-					"c",
-					"javascript",
-					"html",
-					"vimdoc",
-					"query",
-					"markdown",
-					"bash",
-				},
-				autoinstall = true,
-				highlight = { enable = true },
-				indent = { enable = true },
-				incremental_selection = {
-					enable = true,
-					keymaps = {
-						init_selection = "<C-a>",
-						node_incremental = "<C-a>",
-						scope_incremental = false,
-						node_decremental = "<bs>",
-					},
-				},
+			require("nvim-treesitter").setup()
+			require("nvim-treesitter").install({
+				"python",
+				"go",
+				"rust",
+				"lua",
+				"bash",
+				"vimdoc",
+				"query",
+				"markdown",
+			})
+			vim.api.nvim_create_autocmd("FileType", {
+				callback = function()
+					pcall(vim.treesitter.start)
+				end,
 			})
 		end,
 	},

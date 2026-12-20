@@ -3,10 +3,10 @@ return {
 	dependencies = {
 		"williamboman/mason.nvim",
 		"williamboman/mason-lspconfig.nvim",
-		"hrsh7th/cmp-nvim-lsp",
+		"saghen/blink.cmp",
 	},
 	config = function()
-		local capabilities = require("cmp_nvim_lsp").default_capabilities()
+		local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 		local on_attach = function(_, bufnr)
 			local map = vim.keymap.set
@@ -24,16 +24,20 @@ return {
 			on_attach = on_attach,
 		})
 
-		vim.lsp.config("lua_ls", {
+		vim.lsp.config("gopls", {
 			settings = {
-				Lua = {
-					diagnostics = { globals = { "vim" } },
+				gopls = {
+					usePlaceholders = true,
+					staticcheck = true,
 				},
 			},
 		})
 
 		require("mason-lspconfig").setup({
-			ensure_installed = { "lua_ls", "clangd", "pyright", "gopls", "bashls" },
+			ensure_installed = { "ty", "ruff", "gopls", "rust_analyzer" },
+			automatic_enable = {
+				exclude = { "rust_analyzer" },
+			},
 		})
 	end,
 }

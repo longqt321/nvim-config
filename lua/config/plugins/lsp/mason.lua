@@ -15,21 +15,13 @@ return {
 		})
 		require("mason-tool-installer").setup({
 			ensure_installed = {
-				-- 1. LSP Servers (đã config trong lsp-config.lua)
-				"lua-language-server",
-				"clangd",
-				"pyright",
+				"ty",
+				"ruff",
 				"gopls",
-				"bash-language-server",
-
-				-- 2. Formatters (cho conform.nvim)
-				"stylua", -- Lua
-				"black", -- Python
-				"isort", -- Python imports
-				"clang-format", -- C/C++
-				"gofumpt", -- Go
-				"goimports", -- Go imports
-				"prettier", -- Web (JS/HTML/CSS/JSON) -> Nên có
+				"rust-analyzer",
+				"gofumpt",
+				"goimports",
+				"tree-sitter-cli",
 			},
 
 			-- Tự động cài đặt khi mở Neovim

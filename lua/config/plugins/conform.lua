@@ -14,10 +14,9 @@ return {
 	},
 	opts = {
 		formatters_by_ft = {
-			lua = { "stylua" },
-			python = { "isort", "black" },
-			cpp = { "clang_format" },
+			python = { "ruff_fix", "ruff_format" },
 			go = { "gofumpt", "goimports" },
+			rust = { "rustfmt" },
 		},
 		notify_on_error = false,
 		notify_no_formatters = false,
