@@ -9,16 +9,17 @@ Then open `nvim` and run:
 - `uv tool install pylatexenc` (for LaTeX math rendering in Markdown)
 
 Reading files:
-- `<C-f>`: file tree
+- `<C-b>`: toggle file tree, `<C-p>`: quick open file, `<C-f>`: search in current file
 - `<leader>ff`: find files, `<leader>fF`: find files in home, `<leader>fm`: find markdown & notebooks (Documents, Downloads, Projects)
 - `<leader>fg`: live grep, `<leader>fb`: buffers, `<leader>fo`: recent files
 - `<leader>fs`: scripts & tasks (Enter opens, Ctrl-e runs in floating terminal)
 - `<leader>mr`: toggle markdown render (Markdown and ipynb cells render inline, wrap enabled; math via latex2text)
+- `<leader>mv`: preview current Markdown (pandoc + MathJax) or Jupyter Notebook (nbconvert HTML) in browser
 - `<leader>uw`: toggle wrap, `<leader>rr`: reload file from disk
 
 Quick actions:
 - `<Tab>` / `<S-Tab>`: next / previous buffer
-- `<C-w>`: close buffer, `<C-s>`: save
-- `<C-a>`: select all, `<C-c>` (visual): copy selection, `<C-v>` (insert): paste clipboard
+- `<C-w>`: close buffer, `<C-s>`: save, `<leader>bo`: close other buffers
+- `<C-a>`: select all, `<C-c>` (visual): copy selection, `<C-v>` (insert): paste clipboard, `<C-v>` (visual): paste over selection
 - `<leader>yp`: copy file path, `<leader>yn`: copy file name, `<leader>yf`: copy whole file
-- `<leader>cf`: format buffer
+- `<Esc>`: clear search highlight, `<leader>cf`: format buffer

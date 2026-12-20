@@ -34,7 +34,11 @@ map("v", "J", ":m '>+1<CR>gv=gv")
 map("v", "K", ":m '<-2<CR>gv=gv")
 
 -- Nvimtree map
-map("n", "<C-f>", ":NvimTreeOpen<CR>", {})
+map("n", "<C-b>", ":NvimTreeToggle<CR>", { desc = "Toggle file tree" })
+map("n", "<C-f>", function()
+	require("telescope.builtin").current_buffer_fuzzy_find()
+end, { desc = "Search in current file" })
+map("n", "<C-p>", ":Telescope find_files<CR>", { desc = "Find files" })
 
 -- Telescope map
 map("n", "<leader>ff", ":Telescope find_files<CR>", { desc = "Telescope find files" })
@@ -92,6 +96,19 @@ map("n", "<Tab>", "<cmd>bnext<CR>", { desc = "Next buffer" })
 map("n", "<S-Tab>", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
 map("n", "<C-a>", "ggVG", { desc = "Select all" })
 map("v", "<C-c>", '"+y', { desc = "Copy selection" })
+map("x", "<C-v>", '"_dP', { desc = "Paste over selection" })
+map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
+map("n", "<leader>bo", function()
+	local cur = vim.api.nvim_get_current_buf()
+	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+		if buf ~= cur and vim.api.nvim_buf_is_loaded(buf) then
+			pcall(vim.api.nvim_buf_delete, buf, { force = false })
+		end
+	end
+end, { desc = "Close other buffers" })
+map("n", "<leader>mv", function()
+	require("config.preview").open()
+end, { desc = "Preview markdown/notebook in browser" })
 map("i", "<C-v>", "<C-r>+", { desc = "Paste clipboard" })
 map("n", "<leader>yp", function()
 	local path = vim.fn.expand("%:p")
