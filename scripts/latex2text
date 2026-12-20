@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+sed -e 's/\\implies/\\Longrightarrow/g' -e 's/\\iff/\\Leftrightarrow/g' | latex2text

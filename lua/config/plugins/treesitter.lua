@@ -15,6 +15,7 @@ return {
 				"vimdoc",
 				"query",
 				"markdown",
+				"latex",
 			})
 			vim.api.nvim_create_autocmd("FileType", {
 				callback = function()
