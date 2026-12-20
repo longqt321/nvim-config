@@ -5,6 +5,7 @@ return {
 		lazy = false,
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 		config = function()
+			vim.api.nvim_create_augroup("FileExplorer", { clear = false })
 			require("nvim-tree").setup({
 				sort = { sorter = "case_sensitive" },
 				view = { width = 30 },

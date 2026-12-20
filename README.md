@@ -1,6 +1,8 @@
 Run these lines below to install nvim config
 ```
-cd ~/.config
-git clone https://github.com/longqt321/nvim-config.git
-mv nvim-config nvim
+ln -s ~/Projects/nvim-config ~/.config/nvim
 ```
+
+Then open `nvim` and run:
+- `:Lazy sync` to install plugins
+- `:MasonToolsInstall` to install LSP servers and formatters
