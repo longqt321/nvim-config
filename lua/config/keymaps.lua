@@ -54,7 +54,7 @@ map("n", "<leader>fF", function()
 	require("telescope.builtin").find_files({
 		cwd = vim.fn.expand("~"),
 		hidden = true,
-		file_ignore_patterns = { "^%.git/", "node_modules", "__pycache__", "^%.cache/", "^%.local/", "^%.cargo/" },
+		file_ignore_patterns = { "%.git/", "node_modules", "__pycache__", "%.cache/", "%.local/", "%.cargo/" },
 	})
 end, { desc = "Find files in home" })
 map("n", "<leader>fm", function()

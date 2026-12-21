@@ -77,17 +77,48 @@ function M.find_images()
 	})
 end
 
+local function collect_headings(node, items)
+	local kind = node:type()
+	if kind == "atx_heading" or kind == "setext_heading" then
+		local sr, _, er, _ = node:range()
+		local lines = vim.api.nvim_buf_get_lines(0, sr, er + 1, false)
+		local level, title
+		if kind == "atx_heading" then
+			local head = lines[1] or ""
+			local marks = head:match("^%s*(#+)")
+			level = marks and #marks or 1
+			title = head:gsub("^%s*#+%s*", ""):gsub("%s+#+%s*$", "")
+		else
+			title = lines[1] or ""
+			local underline = lines[#lines] or ""
+			level = underline:match("^%s*=+%s*$") and 1 or 2
+		end
+		table.insert(items, { line = sr + 1, level = level, title = vim.trim(title) })
+	end
+	for child in node:iter_children() do
+		collect_headings(child, items)
+	end
+end
+
 function M.outline()
 	if vim.bo.filetype == "ipynb" then
 		vim.cmd("NotebookJumpToCell")
 		return
 	end
 	local items = {}
-	for i, line in ipairs(vim.api.nvim_buf_get_lines(0, 0, -1, false)) do
-		local marks, title = line:match("^(#+)%s+(.+)$")
-		if marks then
-			title = title:gsub("%s+#+%s*$", "")
-			table.insert(items, { line = i, level = #marks, title = title })
+	local ok, parser = pcall(vim.treesitter.get_parser, 0, "markdown")
+	if ok and parser then
+		local trees = parser:parse()
+		if trees and trees[1] then
+			collect_headings(trees[1]:root(), items)
+		end
+	end
+	if #items == 0 then
+		for i, line in ipairs(vim.api.nvim_buf_get_lines(0, 0, -1, false)) do
+			local marks, title = line:match("^(#+)%s+(.+)$")
+			if marks then
+				table.insert(items, { line = i, level = #marks, title = title:gsub("%s+#+%s*$", "") })
+			end
 		end
 	end
 	if #items == 0 then
